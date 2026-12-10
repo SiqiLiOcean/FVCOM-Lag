@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+fvcom_lag
+ptraj
+*.o
+*.mod
+*.smod
+
+# Temporary test files
+tests/tmp_*
+
+# Output data and plots (keep self-contained river_plume example inputs & README figure)
+*.nc
+*.dat
+*.png
+!examples/river_plume/*.nc
+!examples/river_plume/*.dat
+!docs/river_plume_example.png
+
+# Local SDD scratch
+.superpowers/
+.DS_Store
+MathWorks/

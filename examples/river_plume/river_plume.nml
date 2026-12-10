@@ -1,0 +1,39 @@
+&lag_time
+  start_mjd              = 5.0d0         ! Day 5.0 (idealized time in days)
+  duration_hours         = 360.0d0       ! 15 days (Day 5 -> Day 20)
+  tracking_dir           = 'forward'     ! 'forward' or 'backward'
+  dt_sec                 = 300.0d0       ! RK4 time step (seconds)
+  output_interval_hours  = 6.0d0         ! Output frequency (hours)
+  max_forcing_gap_hours  = -1.0d0        ! Auto gap check (2x median forcing dt)
+  release_interval_hours = 0.0d0         ! 0 = single release (set >0 for periodic batches)
+/
+
+&lag_io
+  ! List one or more FVCOM forcing NetCDF files directly (overlaps auto-deduplicated):
+  forcing_files          =
+    'examples/river_plume/river_plume_forcing.nc'
+  particle_file          = 'examples/river_plume/particles.dat'
+  output_file            = 'build/river_plume_lag.nc'
+  obc_file               = 'examples/river_plume/river_plume_obc.dat'
+  diag_file              = ''            ! Empty = stdout only
+/
+
+&lag_physics
+  coord_system           = 'cartesian'   ! 'cartesian' (outputs x,y) or 'spherical' (outputs lon,lat)
+  fixed_depth            = .true.        ! Keep constant depth below moving sea surface
+  input_sigma            = .false.       ! Input 4th column is depth >= 0 (m)
+  output_sigma           = .false.       ! Output Cartesian z (m)
+  vertical_vel_var       = 'omega'       ! 'omega', 'ww', or 'none'
+  rw_mode                = 0             ! 0=off, 1=hor, 2=vert, 3=both
+  dhor                   = 20.0d0        ! Horizontal diffusivity (m^2/s)
+  dtrw_sec               = 30.0d0        ! Random walk sub-step (s)
+  diff_var               = 'kh'          ! 'kh' or 'km'
+  rw_seed                = 12345
+  use_wet_cells          = .false.
+/
+
+&lag_output
+  out_temp               = .true.
+  out_salinity           = .true.
+  sync_interval          = 24
+/
