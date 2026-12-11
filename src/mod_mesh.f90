@@ -67,10 +67,8 @@ contains
     character(len=*), intent(out) :: errmsg
 
     integer :: ncid, status, dimid, varid, i, k
-    integer :: vid_a1u, vid_a2u, vid_aw0, vid_awx, vid_awy
     integer, allocatable :: obc_nodes(:)
     integer, allocatable :: nv_raw(:,:)
-    logical :: has_nc_shape
 
     ierr   = 0
     errmsg = ''
@@ -193,24 +191,8 @@ contains
     call build_topology(mesh, obc_nodes)
     deallocate(obc_nodes)
 
-    ! Shape coefficients: NetCDF variables if present, otherwise auto-compute via shape_coef_gcn
-    has_nc_shape = (nf90_inq_varid(ncid, 'a1u', vid_a1u) == nf90_noerr) .and. &
-                   (nf90_inq_varid(ncid, 'a2u', vid_a2u) == nf90_noerr) .and. &
-                   (nf90_inq_varid(ncid, 'aw0', vid_aw0) == nf90_noerr) .and. &
-                   (nf90_inq_varid(ncid, 'awx', vid_awx) == nf90_noerr) .and. &
-                   (nf90_inq_varid(ncid, 'awy', vid_awy) == nf90_noerr)
-    if (has_nc_shape) then
-      allocate(mesh%a1u(0:mesh%n, 4), mesh%a2u(0:mesh%n, 4))
-      allocate(mesh%aw0(0:mesh%n, 3), mesh%awx(0:mesh%n, 3), mesh%awy(0:mesh%n, 3))
-      mesh%a1u = zero; mesh%a2u = zero; mesh%aw0 = zero; mesh%awx = zero; mesh%awy = zero
-      status = nf90_get_var(ncid, vid_a1u, mesh%a1u(1:mesh%n, 1:4))
-      status = nf90_get_var(ncid, vid_a2u, mesh%a2u(1:mesh%n, 1:4))
-      status = nf90_get_var(ncid, vid_aw0, mesh%aw0(1:mesh%n, 1:3))
-      status = nf90_get_var(ncid, vid_awx, mesh%awx(1:mesh%n, 1:3))
-      status = nf90_get_var(ncid, vid_awy, mesh%awy(1:mesh%n, 1:3))
-    else
-      call compute_shape_coef(mesh)
-    end if
+    ! Always compute exact FVCOM shape_coef_gcn weights in double precision from mesh geometry
+    call compute_shape_coef(mesh)
 
 900 continue
     dimid = nf90_close(ncid)

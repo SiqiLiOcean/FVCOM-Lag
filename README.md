@@ -4,7 +4,7 @@
 
 ## Key Capabilities
 
-- **Direct FVCOM NetCDF Support** — Reads standard FVCOM NetCDF outputs directly with no preprocessing or external interpolation parameter files. Unstructured mesh neighbor topology and FVCOM `shape_coef_gcn` interpolation weights are computed automatically in $O(N)$ time when not stored in the NetCDF file.
+- **Direct FVCOM NetCDF Support** — Reads standard FVCOM NetCDF outputs directly with no preprocessing or external interpolation parameter files. Unstructured mesh neighbor topology and FVCOM `shape_coef_gcn` interpolation weights are computed directly in double precision in $O(N)$ time from the mesh geometry.
 - **Cartesian & Spherical Coordinates** — Runtime switch (`coord_system = 'cartesian' | 'spherical'`) that automatically outputs matching horizontal coordinate variables (`x, y` in meters or `lon, lat` in degrees).
 - **Along-Track Temperature & Salinity** — Optionally interpolates and outputs ambient water temperature (`temp`, °C) and salinity (`salinity`, PSU) along every particle trajectory (`out_temp`, `out_salinity`), alongside instantaneous velocities (`u, v, w` in m/s), free-surface elevation (`elev`), and bathymetry (`depth`).
 - **Time-Driven Multi-File Forcing** — Lists one or more FVCOM NetCDF files directly inside `&lag_io` (`forcing_files`), indexing FVCOM `Itime`/`Itime2`, sorting chronologically, deduplicating overlapping timestamps, validating temporal gaps, and supporting both realistic Modified Julian Day (MJD) dates and idealized runs starting at $t = 0$.
